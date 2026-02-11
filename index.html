@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adalet</title>
+
+<link rel="icon" href="icon.png">
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:black;
+color:white;
+text-align:center;
+}
+
+#login{
+margin-top:40%;
+}
+
+input{
+padding:12px;
+font-size:18px;
+border:none;
+border-radius:8px;
+}
+
+button{
+padding:12px 20px;
+font-size:18px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:white;
+color:black;
+}
+
+#app{
+display:none;
+padding:20px;
+}
+
+textarea{
+width:90%;
+height:100px;
+margin-top:10px;
+border-radius:10px;
+padding:10px;
+}
+img{
+width:90%;
+margin-top:15px;
+border-radius:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+<h2>Adalet Alanı</h2>
+<p>Şifreyi gir</p>
+<input type="password" id="pass">
+<br>
+<button onclick="giris()">Giriş</button>
+</div>
+
+<div id="app">
+<h1>Hoş geldin</h1>
+
+<h3>Not Yaz</h3>
+<textarea id="note"></textarea>
+<br>
+<button onclick="kaydet()">Kaydet</button>
+
+<h3>Fotoğraf Ekle</h3>
+<input type="file" onchange="fotoEkle(event)">
+<div id="galeri"></div>
+
+</div>
+
+<script>
+function giris(){
+var sifre = document.getElementById("pass").value;
+if(sifre === "1402"){
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+}else{
+alert("Yanlış şifre");
+}
+}
+
+function kaydet(){
+var note = document.getElementById("note").value;
+localStorage.setItem("adaletNote", note);
+alert("Kaydedildi");
+}
+
+window.onload=function(){
+if(localStorage.getItem("adaletNote")){
+document.getElementById("note").value=localStorage.getItem("adaletNote");
+}
+}
+
+function fotoEkle(event){
+var reader = new FileReader();
+reader.onload = function(){
+var img = document.createElement("img");
+img.src = reader.result;
+document.getElementById("galeri").appendChild(img);
+}
+reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</body>
+  </html>
